@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>contactEmailRot13</key>
+	<string></string>
+	<key>contactName</key>
+	<string>Marek</string>
+	<key>description</key>
+	<string>Syntax highlighting for Marco configuration files (Marta file manager)</string>
+	<key>name</key>
+	<string>Marco</string>
+	<key>uuid</key>
+	<string>A7E3F1B2-8C4D-4E5F-9A6B-1D2E3F4A5B6C</string>
+</dict>
+</plist>

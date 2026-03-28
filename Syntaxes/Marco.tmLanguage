@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>fileTypes</key>
+	<array>
+		<string>marco</string>
+	</array>
+	<key>name</key>
+	<string>Marco</string>
+	<key>scopeName</key>
+	<string>source.marco</string>
+	<key>uuid</key>
+	<string>C8D2E4F6-1A3B-5C7D-9E0F-2B4D6E8F0A1C</string>
+
+	<key>patterns</key>
+	<array>
+
+		<!-- Escaped (commented-out) key-value pair: !key value -->
+		<dict>
+			<key>match</key>
+			<string>!(?=\s*(?:[a-zA-Z_$]|"))</string>
+			<key>name</key>
+			<string>comment.marco</string>
+		</dict>
+
+		<!-- Include shared value/key patterns -->
+		<dict>
+			<key>include</key>
+			<string>#string</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#color-literal</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#hex-literal</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#double-literal</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#int-literal</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#boolean</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#null</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#object</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#array</string>
+		</dict>
+		<dict>
+			<key>include</key>
+			<string>#key</string>
+		</dict>
+
+	</array>
+
+	<key>repository</key>
+	<dict>
+
+		<!-- ==================== STRINGS ==================== -->
+		<key>string</key>
+		<dict>
+			<key>begin</key>
+			<string>"</string>
+			<key>end</key>
+			<string>"</string>
+			<key>name</key>
+			<string>string.quoted.double.marco</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>match</key>
+					<string>\\(?:[ntr"\\]|u[0-9A-Fa-f]{4})</string>
+					<key>name</key>
+					<string>constant.character.escape.marco</string>
+				</dict>
+				<dict>
+					<key>match</key>
+					<string>\\.</string>
+					<key>name</key>
+					<string>invalid.illegal.escape.marco</string>
+				</dict>
+			</array>
+		</dict>
+
+		<!-- ==================== COLOR LITERALS ==================== -->
+		<!-- Must come before hex-literal since both use # / 0x prefixes -->
+		<key>color-literal</key>
+		<dict>
+			<key>match</key>
+			<string>#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b</string>
+			<key>name</key>
+			<string>constant.other.color.marco</string>
+		</dict>
+
+		<!-- ==================== HEX LITERALS ==================== -->
+		<key>hex-literal</key>
+		<dict>
+			<key>match</key>
+			<string>-?0x[0-9A-Fa-f]+\b</string>
+			<key>name</key>
+			<string>constant.numeric.hex.marco</string>
+		</dict>
+
+		<!-- ==================== DOUBLE LITERALS ==================== -->
+		<!-- Must come before int to match the dot / exponent forms first -->
+		<key>double-literal</key>
+		<dict>
+			<key>match</key>
+			<string>-?(?:0|[1-9][0-9]*)\.[0-9]+(?:[eE][0-9]+)?\b</string>
+			<key>name</key>
+			<string>constant.numeric.float.marco</string>
+		</dict>
+
+		<!-- ==================== INT LITERALS ==================== -->
+		<key>int-literal</key>
+		<dict>
+			<key>match</key>
+			<string>-?(?:0|[1-9][0-9]*)\b</string>
+			<key>name</key>
+			<string>constant.numeric.integer.marco</string>
+		</dict>
+
+		<!-- ==================== BOOLEANS ==================== -->
+		<key>boolean</key>
+		<dict>
+			<key>match</key>
+			<string>\b(?:true|false)\b</string>
+			<key>name</key>
+			<string>constant.language.boolean.marco</string>
+		</dict>
+
+		<!-- ==================== NULL ==================== -->
+		<key>null</key>
+		<dict>
+			<key>match</key>
+			<string>\bnull\b</string>
+			<key>name</key>
+			<string>constant.language.null.marco</string>
+		</dict>
+
+		<!-- ==================== OBJECTS ==================== -->
+		<key>object</key>
+		<dict>
+			<key>begin</key>
+			<string>\{</string>
+			<key>beginCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.definition.object.begin.marco</string>
+				</dict>
+			</dict>
+			<key>end</key>
+			<string>\}</string>
+			<key>endCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.definition.object.end.marco</string>
+				</dict>
+			</dict>
+			<key>name</key>
+			<string>meta.structure.object.marco</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>$self</string>
+				</dict>
+			</array>
+		</dict>
+
+		<!-- ==================== ARRAYS ==================== -->
+		<key>array</key>
+		<dict>
+			<key>begin</key>
+			<string>\[</string>
+			<key>beginCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.definition.array.begin.marco</string>
+				</dict>
+			</dict>
+			<key>end</key>
+			<string>\]</string>
+			<key>endCaptures</key>
+			<dict>
+				<key>0</key>
+				<dict>
+					<key>name</key>
+					<string>punctuation.definition.array.end.marco</string>
+				</dict>
+			</dict>
+			<key>name</key>
+			<string>meta.structure.array.marco</string>
+			<key>patterns</key>
+			<array>
+				<dict>
+					<key>include</key>
+					<string>$self</string>
+				</dict>
+			</array>
+		</dict>
+
+		<!-- ==================== KEYS (identifiers) ==================== -->
+		<!-- Any identifier that is NOT true/false/null is a key.        -->
+		<!-- In Marco, bare identifiers only appear as object keys —     -->
+		<!-- values are always typed literals, strings, arrays, objects.  -->
+		<key>key</key>
+		<dict>
+			<key>match</key>
+			<string>\b(?!true\b|false\b|null\b)[a-zA-Z_$][a-zA-Z0-9_$.]*</string>
+			<key>name</key>
+			<string>entity.name.tag.key.marco</string>
+		</dict>
+
+	</dict>
+</dict>
+</plist>
